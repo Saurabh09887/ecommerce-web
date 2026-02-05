@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Navbar from "../component/navbar";
 import CategorySidebar from "../component/category";
-import styles from "../css/bodycloth.module.css";
+import styles from "../css/furniture.module.css";
 
 type ProductType = {
   _id: string;
@@ -84,8 +84,8 @@ export default function FurniturePage() {
           <div className={styles.page}>
             {/* Header */}
             <div className={styles.header}>
-              <h1 className={styles.title}>Furniture</h1>
-              <p className={styles.subText}>Premium furniture picks from MongoDB</p>
+              {/* <h1 className={styles.title}>Furniture</h1>
+              <p className={styles.subText}>Premium furniture picks from MongoDB</p> */}
 
               {/* Tools row (search + sort) */}
               <div className={styles.tools}>
