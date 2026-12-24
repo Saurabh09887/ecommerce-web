@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { connectdb } from "@/lib/db";
 import Order from "@/lib/model/order";
@@ -58,7 +59,7 @@ export async function POST(req: Request) {
     }
 
     const ids = items.map((it: any) => String(it.productId));
-    const products = await Product.find({ _id: { $in: ids } }).select("_id adminId");
+    const products = await (Product as any).find({ _id: { $in: ids } }).select("_id adminId");
     const adminByProductId = new Map<string, any>();
     products.forEach((p: any) => adminByProductId.set(String(p._id), p.adminId || null));
 
@@ -105,7 +106,7 @@ export async function POST(req: Request) {
       statusHistory: [{ status: "processing", at: now }],
     };
 
-    const order = await Order.create(orderDoc);
+    const order = await (Order as any).create(orderDoc);
 
     // Best-effort: notify relevant admins by email (if SMTP configured)
     if (isSmtpConfigured()) {
@@ -119,7 +120,7 @@ export async function POST(req: Request) {
         );
 
         if (adminIds.length) {
-          const admins = await Admin.find({ _id: { $in: adminIds } }).select("email").lean();
+          const admins = await (Admin as any).find({ _id: { $in: adminIds } }).select("email").lean();
           const emailById = new Map<string, string>();
           admins.forEach((a: any) => {
             if (a?.email) emailById.set(String(a._id), String(a.email));

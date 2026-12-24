@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { connectdb } from "@/lib/db";
@@ -35,7 +36,7 @@ export async function GET(req: Request) {
     const orderId = String(searchParams.get("orderId") || "").trim();
     if (!orderId) return NextResponse.json({ message: "orderId required" }, { status: 400 });
 
-    const order: any = await Order.findOne({ orderId, user: userId }).lean();
+    const order: any = await (Order as any).findOne({ orderId, user: userId }).lean();
     if (!order) return NextResponse.json({ message: "Order not found" }, { status: 404 });
 
     return NextResponse.json(

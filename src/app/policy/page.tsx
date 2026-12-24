@@ -64,7 +64,7 @@ export default function PolicyPage() {
         <section className={styles.contact}>
           <h3>Need Help?</h3>
           <p>Email: support@yourstore.com</p>
-          <p>Phone: +91 98765 43210</p>
+          <p>Phone: +91 8445521634</p>
         </section>
       </div>
 

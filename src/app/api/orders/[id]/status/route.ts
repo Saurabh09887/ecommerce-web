@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
@@ -38,7 +39,7 @@ export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }>
       return NextResponse.json({ message: "Invalid status" }, { status: 400 });
     }
 
-    const order: any = await Order.findOne({ _id: id, "items.admin": adminId });
+    const order: any = await (Order as any).findOne({ _id: id, "items.admin": adminId });
     if (!order) return NextResponse.json({ message: "Order not found" }, { status: 404 });
 
     const current = String(order.status || "processing").toLowerCase();

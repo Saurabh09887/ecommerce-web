@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { connectdb } from "@/lib/db";
 import User from "@/lib/model/user";
@@ -19,7 +20,7 @@ export async function GET(req: Request) {
     }
 
     // DB se sab users fetch karo
-    const users = await User.find({}, { password: 0 }); // password hide kar do
+    const users = await (User as any).find({}, { password: 0 }); // password hide kar do
 
     return NextResponse.json(users, { status: 200 });
   } catch (error: any) {

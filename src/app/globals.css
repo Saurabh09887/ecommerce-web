@@ -54,3 +54,45 @@ textarea,
 select {
   font: inherit;
 }
+
+:root{
+  --nav-h: 64px;   /* ✅ navbar height */
+  --side-w: 290px; /* ✅ desktop sidebar width */
+}
+
+:root{
+  --nav-h: 64px;
+  --side-w: 290px;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  will-change: transform, opacity;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+body {
+  padding-top: 64px;
+}
+
+:root{
+  --nav-h: 64px;
+  --side-w: 290px;
+}
+
+.inView {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+.inView {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}

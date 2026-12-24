@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import Admin from "@/lib/model/admin";
@@ -10,7 +11,7 @@ export async function POST(req: Request) {
   const { email, password } = await req.json();
 
   // lowercase email for consistency
-  const admin = await Admin.findOne({ email: email.toLowerCase() });
+  const admin = await (Admin as any).findOne({ email: email.toLowerCase() });
 
   if (!admin) {
     return NextResponse.json(

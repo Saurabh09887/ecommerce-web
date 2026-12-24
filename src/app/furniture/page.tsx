@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense,useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Navbar from "../component/navbar";
@@ -19,7 +19,7 @@ type ProductType = {
   category?: string;
 };
 
-export default function FurniturePage() {
+ function FurnitureContent() {
   const searchParams = useSearchParams();
   const urlQ = (searchParams.get("q") || "").trim();
   const [items, setItems] = useState<ProductType[]>([]);
@@ -151,5 +151,12 @@ export default function FurniturePage() {
         </main>
       </div>
     </>
+  );
+}
+export default function PageWrapper() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <FurnitureContent />
+    </Suspense>
   );
 }

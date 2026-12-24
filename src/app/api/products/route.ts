@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { connectdb } from "@/lib/db";
 import Product from "@/lib/model/product";
@@ -44,7 +45,7 @@ export async function GET(req: Request) {
       filter.$expr = { $gt: ["$oldPrice", "$price"] }; // oldPrice > price
     }
 
-    const products = await Product.find(filter).sort({ createdAt: -1 });
+    const products = await (Product as any).find(filter).sort({ createdAt: -1 });
 
     return NextResponse.json({ products });
   } catch (err: any) {
@@ -72,7 +73,7 @@ export async function POST(req: Request) {
 
   const body = await req.json();
 
-  const product = await Product.create({
+  const product = await (Product as any).create({
     adminId: decoded.id,
     title: body.title,
     price: Number(body.price),

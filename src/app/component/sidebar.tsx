@@ -3,7 +3,7 @@ import Link from "next/link";
 import styles from "../css/sidebar.module.css";
 import Image from "next/image";
 
-export default function Sidebar({ isOpen, onClose }) {
+export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   return (
     <>
       {/* Overlay */}

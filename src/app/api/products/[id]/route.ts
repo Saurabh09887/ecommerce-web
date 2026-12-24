@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import mongoose from "mongoose";
 import jwt from "jsonwebtoken";
@@ -7,16 +8,16 @@ import Product from "@/lib/model/product";
 const isValidId = (id?: string) =>
   !!id && mongoose.Types.ObjectId.isValid(id);
 
-export async function GET(_: Request, { params }: { params: { id: string } }) {
+export async function GET(_: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     await connectdb();
 
-    const id = params?.id;
+    const id = (await params)?.id;
     if (!isValidId(id)) {
       return NextResponse.json({ message: "Invalid product id" }, { status: 400 });
     }
 
-    const product = await Product.findById(id);
+    const product = await (Product as any).findById(id);
     if (!product) {
       return NextResponse.json({ message: "Not found" }, { status: 404 });
     }
@@ -31,11 +32,11 @@ export async function GET(_: Request, { params }: { params: { id: string } }) {
   }
 }
 
-export async function PUT(req: Request, { params }: { params: { id: string } }) {
+export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     await connectdb();
 
-    const id = params?.id;
+    const id = (await params)?.id;
     if (!isValidId(id)) {
       return NextResponse.json({ message: "Invalid product id" }, { status: 400 });
     }
@@ -52,7 +53,7 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 
-    const existing = await Product.findById(id).select("adminId");
+    const existing = await (Product as any).findById(id).select("adminId");
     if (!existing) return NextResponse.json({ message: "Not found" }, { status: 404 });
 
     if (!existing.adminId || String(existing.adminId) !== String(decoded.id)) {
@@ -61,7 +62,7 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
 
     const body = await req.json();
 
-    const updated = await Product.findByIdAndUpdate(
+    const updated = await (Product as any).findByIdAndUpdate(
       id,
       {
         title: body.title,
@@ -91,11 +92,11 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
   }
 }
 
-export async function DELETE(_: Request, { params }: { params: { id: string } }) {
+export async function DELETE(_: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     await connectdb();
 
-    const id = params?.id;
+    const id = (await params)?.id;
     if (!isValidId(id)) {
       return NextResponse.json({ message: "Invalid product id" }, { status: 400 });
     }
@@ -112,7 +113,7 @@ export async function DELETE(_: Request, { params }: { params: { id: string } })
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 
-    const existing = await Product.findById(id).select("adminId");
+    const existing = await (Product as any).findById(id).select("adminId");
     if (!existing) return NextResponse.json({ message: "Not found" }, { status: 404 });
 
     if (!existing.adminId || String(existing.adminId) !== String(decoded.id)) {

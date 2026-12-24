@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import {Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "../css/categorypage.module.css";
@@ -19,7 +19,7 @@ type ProductType = {
   category?: string;
 };
 
-export default function MobilePage() {
+ function MobileContent() {
   const searchParams = useSearchParams();
   const urlQ = (searchParams.get("q") || "").trim();
   const [items, setItems] = useState<ProductType[]>([]);
@@ -161,5 +161,12 @@ export default function MobilePage() {
         </main>
       </div>
     </>
+  );
+}
+export default function MobilePage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <MobileContent />
+    </Suspense>
   );
 }

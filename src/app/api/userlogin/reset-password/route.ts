@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { connectdb } from "@/lib/db";
@@ -14,7 +15,7 @@ export async function POST(req: Request) {
 
     await connectdb();
 
-    const user = await User.findOne({ email: email.toLowerCase() });
+    const user = await (User as any).findOne({ email: email.toLowerCase() });
     if (!user) {
       return NextResponse.json({ message: "User not found" }, { status: 404 });
     }

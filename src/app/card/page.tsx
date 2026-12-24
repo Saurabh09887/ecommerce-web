@@ -6,14 +6,14 @@ import Navbar from "../component/navbar";
 import NextNav from "../component/nextnav"
 
 export default function CartPage() {
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState<any[]>([]);
 
   useEffect(() => {
-    const data = JSON.parse(localStorage.getItem("cart")) || [];
+    const data = JSON.parse(localStorage.getItem("cart") || "[]") || [];
     setCart(data);
   }, []);
 
-  const removeItem = (index) => {
+  const removeItem = (index: number) => {
     const updatedCart = cart.filter((_, i) => i !== index);
     setCart(updatedCart);
     localStorage.setItem("cart", JSON.stringify(updatedCart));

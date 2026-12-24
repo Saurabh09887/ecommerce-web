@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import Admin from "@/lib/model/admin";
@@ -7,7 +8,7 @@ import { isSmtpConfigured, sendMail } from "@/lib/mailer";
 
 export const runtime = "nodejs";
 
-const OWNER_EMAIL = process.env.OWNER_EMAIL || "kumarnitin84044@gmail.com";
+const OWNER_EMAIL = process.env.OWNER_EMAIL || "kumarsaurabh1484@gmail.com";
 const sha256 = (s: string) => crypto.createHash("sha256").update(s).digest("hex");
 const APPROVAL_REQUIRED = String(process.env.ADMIN_APPROVAL_REQUIRED || "").toLowerCase() === "true";
 
@@ -39,7 +40,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const existingAdmin = await Admin.findOne({ email: email.toLowerCase() });
+    const existingAdmin = await (Admin as any).findOne({ email: email.toLowerCase() });
 
     if (existingAdmin) {
       return NextResponse.json({ message: "Admin already exists" }, { status: 400 });
@@ -51,7 +52,7 @@ export async function POST(req: Request) {
     const approvalTokenHash = approvalToken ? sha256(approvalToken) : "";
     const approvalTokenExpiresAt = approvalToken ? new Date(Date.now() + 1000 * 60 * 60 * 24) : null; // 24h
 
-    const admin = await Admin.create({
+    const admin = await (Admin as any).create({
       username: String(username || "").trim(),
       email: email.toLowerCase(),
       password: hashedPassword,
@@ -105,7 +106,7 @@ export async function POST(req: Request) {
     } catch (e: any) {
       console.error("ADMIN APPROVAL EMAIL FAILED:", e);
       // rollback so admin isn't stuck pending without approval email
-      await Admin.deleteOne({ _id: admin._id }).catch(() => {});
+      await (Admin as any).deleteOne({ _id: admin._id }).catch(() => {});
       return NextResponse.json(
         {
           message: `Failed to send approval email: ${String(e?.message || e)}`,

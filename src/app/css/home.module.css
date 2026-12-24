@@ -1511,17 +1511,9 @@
 }
 
 /* ================= SCROLL REVEAL EFFECT ================= */
-:global([data-reveal]) {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-  will-change: transform, opacity;
-}
 
-:global(.inView) {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
-}
+
+
 
 
 

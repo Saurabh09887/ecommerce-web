@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
@@ -25,14 +26,14 @@ export async function POST(req: Request) {
         return NextResponse.json({ message: "Name required" }, { status: 400 });
       }
 
-      const exist = await User.findOne({ email: email.toLowerCase() });
+      const exist = await (User as any).findOne({ email: email.toLowerCase() });
       if (exist) {
         return NextResponse.json({ message: "Email already registered" }, { status: 409 });
       }
 
       const hashed = await bcrypt.hash(password, 10);
 
-      const user = await User.create({
+      const user = await (User as any).create({
         name,
         email: email.toLowerCase(),
         password: hashed,
@@ -46,7 +47,7 @@ export async function POST(req: Request) {
 
     // ✅ LOGIN
     if (type === "login") {
-      const user = await User.findOne({ email: email.toLowerCase() });
+      const user = await (User as any).findOne({ email: email.toLowerCase() });
       if (!user) {
         return NextResponse.json({ message: "Invalid credentials" }, { status: 401 });
       }

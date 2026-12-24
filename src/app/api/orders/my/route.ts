@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { connectdb } from "@/lib/db";
@@ -31,7 +32,7 @@ export async function GET(req: Request) {
     const userId = String(decoded?.id || "");
     if (!userId) return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
 
-    const orders: any[] = await Order.find({ user: userId })
+    const orders: any[] = await (Order as any).find({ user: userId })
       .sort({ createdAt: -1 })
       .select("orderId status totalAmount createdAt shipping cancelledAt shippedAt deliveredAt")
       .lean();

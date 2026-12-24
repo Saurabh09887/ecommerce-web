@@ -1,12 +1,12 @@
 "use client";
+import { useState, Suspense, type FormEvent } from "react";
 
-import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import Navbar from "@/app/component/navbar";
 import styles from "../../css/forgot.module.css";
 
-export default function AdminResetPasswordPage() {
+ function AdminResetPasswordPage() {
   const router = useRouter();
   const sp = useSearchParams();
   const token = sp.get("token") || "";
@@ -81,5 +81,12 @@ export default function AdminResetPasswordPage() {
         </div>
       </div>
     </>
+  );
+}
+export default function AdminResetPasswordPageWrapper() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <AdminResetPasswordPage />
+    </Suspense>
   );
 }

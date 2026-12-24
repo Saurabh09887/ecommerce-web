@@ -1,7 +1,4 @@
-:root{
-  --nav-h: 64px;
-  --side-w: 290px;
-}
+
 
 /* sidebar safe */
 .layout{ display:block; }

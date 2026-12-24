@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import crypto from "crypto";
 import { connectdb } from "@/lib/db";
@@ -26,7 +27,7 @@ export async function POST(req: Request) {
     const email = String(body?.email || "").toLowerCase().trim();
     if (!email) return NextResponse.json({ message: "Email required" }, { status: 400 });
 
-    const admin: any = await Admin.findOne({ email });
+    const admin: any = await (Admin as any).findOne({ email });
 
     // Always return generic success to avoid leaking which emails exist
     if (!admin) {

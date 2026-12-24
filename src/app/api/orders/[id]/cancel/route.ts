@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
@@ -37,7 +38,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
     const userId = String(decoded?.id || "");
     if (!userId) return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
 
-    const order: any = await Order.findById(id);
+    const order: any = await (Order as any).findById(id);
     if (!order) return NextResponse.json({ message: "Order not found" }, { status: 404 });
 
     if (String(order.user) !== String(userId)) {

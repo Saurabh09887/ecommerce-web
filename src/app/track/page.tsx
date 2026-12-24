@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense,useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Navbar from "../component/navbar";
 import styles from "../css/track.module.css";
@@ -109,7 +109,7 @@ const steps: { key: OrderStatus; label: string }[] = [
 
 const stepIndex = (s: OrderStatus) => steps.findIndex((x) => x.key === s);
 
-export default function TrackOrder() {
+ function TrackContent() {
   const searchParams = useSearchParams();
   const orderIdFromUrl = searchParams.get("orderId") || "";
 
@@ -383,5 +383,12 @@ export default function TrackOrder() {
         </div>
       </div>
     </>
+  );
+}
+export default function PageWrapper() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <TrackContent />
+    </Suspense>
   );
 }

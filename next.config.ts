@@ -1,14 +1,14 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
   images: {
+    unoptimized: true,
     qualities: [25, 50, 75, 100],
   },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  typescript: {
-    ignoreBuildErrors: true,
+  outputFileTracingRoot: "/Users/saurabhkumar/Desktop/ecommerce-web",
+  experimental: {
+    webpackBuildWorker: false,
   },
 };
 
-module.exports = nextConfig;
+export default nextConfig;

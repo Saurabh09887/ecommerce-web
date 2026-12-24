@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { connectdb } from "@/lib/db";
@@ -21,7 +22,7 @@ export async function GET(req: Request) {
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET!) as { id: string };
 
-    const user = await User.findById(decoded.id).select("-password");
+    const user = await (User as any).findById(decoded.id).select("-password");
     if (!user) return NextResponse.json({ message: "User not found" }, { status: 404 });
 
     return NextResponse.json({
@@ -46,7 +47,7 @@ export async function PUT(req: Request) {
     const decoded = jwt.verify(token, process.env.JWT_SECRET!) as { id: string };
     const body = await req.json();
 
-    const updated = await User.findByIdAndUpdate(
+    const updated = await (User as any).findByIdAndUpdate(
       decoded.id,
       {
         name: body.name,

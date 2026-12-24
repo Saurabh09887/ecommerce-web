@@ -77,14 +77,14 @@ export default function Footer() {
           <h4>Contact Us</h4>
           <p>
             Email:{" "}
-            <a className={styles.link} href="mailto:kumarnitin84044@gmail.com">
-              kumarnitin84044@gmail.com
+            <a className={styles.link} href="mailto:kumarsaurabh1484@gmail.com">
+              kumarsaurabh1484@gmail.com
             </a>
           </p>
           <p>
             Phone:{" "}
-            <a className={styles.link} href="tel:+917217463734">
-              +91 7217463734
+            <a className={styles.link} href="tel:+918445521634">
+              +91 8445521634
             </a>
           </p>
         </div>

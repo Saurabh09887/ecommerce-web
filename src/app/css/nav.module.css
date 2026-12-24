@@ -20,9 +20,7 @@
 }
 
 /* Add padding to body to account for fixed navbar */
-:global(body) {
-  padding-top: 64px;
-}
+
 
 .userAvatar {
   width: 40px;

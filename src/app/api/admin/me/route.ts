@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { connectdb } from "@/lib/db";
@@ -24,7 +25,7 @@ export async function GET(req: Request) {
     const adminId = getAdminId(req);
     if (!adminId) return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
 
-    const admin = await Admin.findById(adminId).lean();
+    const admin = await (Admin as any).findById(adminId).lean();
     if (!admin) return NextResponse.json({ message: "Admin not found" }, { status: 404 });
 
     return NextResponse.json(
@@ -81,7 +82,7 @@ export async function PUT(req: Request) {
 
     if (typeof body.businessProof === "string") next.businessProof = body.businessProof.trim().slice(0, 500);
 
-    const admin = await Admin.findByIdAndUpdate(adminId, { $set: next }, { new: true }).lean();
+    const admin = await (Admin as any).findByIdAndUpdate(adminId, { $set: next }, { new: true }).lean();
     if (!admin) return NextResponse.json({ message: "Admin not found" }, { status: 404 });
 
     return NextResponse.json(

@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+export const dynamic = "force-dynamic";
+import { NextRequest, NextResponse } from "next/server";
 import { connectdb } from "@/lib/db";
 import Order from "@/lib/model/order";
 import jwt from "jsonwebtoken";
@@ -20,7 +21,7 @@ export async function GET(req: Request) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 
-    const ordersRaw = await Order.find({ "items.admin": decoded.id }).sort({ createdAt: -1 }); // latest first
+    const ordersRaw = await (Order as any).find({ "items.admin": decoded.id }).sort({ createdAt: -1 }); // latest first
 
     // ✅ hide other admins' items if a mixed order exists
     const orders = ordersRaw.map((o: any) => {
@@ -31,13 +32,13 @@ export async function GET(req: Request) {
     return NextResponse.json(orders, { status: 200 });
 
   } catch (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: (error instanceof Error ? error.message : String(error)) }, { status: 500 });
   }
 }
 
 
 
-export async function POST(req) {
+export async function POST(req: NextRequest) {
   return NextResponse.json(
     { message: "Use /api/orders/create" },
     { status: 405 }
