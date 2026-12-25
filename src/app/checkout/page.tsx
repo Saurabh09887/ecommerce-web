@@ -7,8 +7,19 @@ import styles from "../css/checkout.module.css";
 import { CartItem, cartTotal, getCart, updateQty } from "@/lib/cart";
 import Navbar from "../component/navbar";
 
-const safeImg = (src?: string) => (src && src.startsWith("/") ? src : "/placeholder.png");
+const safeImg = (src?: string) => {
+  if (!src) return "/placeholder.png";
 
+  if (
+    src.startsWith("/") ||
+    src.startsWith("http://") ||
+    src.startsWith("https://")
+  ) {
+    return src;
+  }
+
+  return "/placeholder.png";
+};
 type OrderStatus = "placed" | "processing" | "shipped" | "out_for_delivery" | "delivered";
 
 // ✅ Mongo ObjectId (24 hex chars)
@@ -84,12 +95,10 @@ export default function CheckoutPage() {
 
   const grandTotal = Math.max(0, subtotal + shippingFee - discount);
 
-  const changeQty = (pid: string, qty: number) => {
-    const safeQty = Math.max(1, qty);
-    const next = updateQty(pid, safeQty);
-    setCart(next);
-  };
-
+ const changeQty = (pid: string, qty: number) => {
+  const next = updateQty(pid, qty);
+  setCart(next);
+};
   const applyCoupon = () => {
     const code = coupon.trim().toUpperCase();
     if (!code) return;

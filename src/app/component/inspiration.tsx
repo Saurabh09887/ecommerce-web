@@ -112,7 +112,7 @@ export default function InspirationShowcase() {
             <span className={styles.greenCircle} aria-hidden="true" />
             <div className={styles.portrait}>
               <Link href="/furniture">              <Image
-                src="/decorate.jpg"
+              src="/table.jpg"
                 alt="Beautify"
                 fill
                 className={styles.img}

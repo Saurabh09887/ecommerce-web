@@ -5,9 +5,11 @@ const nextConfig: NextConfig = {
     unoptimized: true,
     qualities: [25, 50, 75, 100],
   },
-  outputFileTracingRoot: "/Users/saurabhkumar/Desktop/ecommerce-web",
   experimental: {
-    webpackBuildWorker: false,
+    cpus: 1,
+    webpackMemoryOptimizations: true,
+    staticGenerationMaxConcurrency: 1,
+    staticGenerationMinPagesPerWorker: 1,
   },
 };
 

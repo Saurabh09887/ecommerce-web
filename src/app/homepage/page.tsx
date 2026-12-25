@@ -21,7 +21,7 @@ const featuredItems = [
     price: "113.00",
     oldPrice: "180.00",
     discount: "-20%",
-    image: "/dinigt.jpg",
+   image: "/table.jpg",
     desc: "Premium walnut finish dining table with strong X-base support. Perfect for office & home.",
     bullets: ["Solid wood build", "Modern X-base design", "Easy to clean surface", "Fast delivery"],
   },
@@ -141,14 +141,20 @@ export default function HomePage() {
         setClothes(normalize(cData));
         setBodycare(normalize(bData));
         setNewArrivals(normalize(nData));
-      } catch (e) {
+            } catch (e: any) {
+        if (e?.name === "AbortError" || controller.signal.aborted) {
+          return;
+        }
+
         console.error("Fetch error:", e);
         setFurniture([]);
         setClothes([]);
         setBodycare([]);
         setNewArrivals([]);
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     };
 
@@ -158,41 +164,12 @@ export default function HomePage() {
 
   const [featureIndex, setFeatureIndex] = useState(0);
   useEffect(() => {
-    if (!featuredItems.length) return;
-    const id = window.setInterval(() => {
-      setFeatureIndex((prev) => (prev + 1) % featuredItems.length);
-    }, 2000);
-    return () => window.clearInterval(id);
-  }, []);
+  return;
+}, []);
 
   useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    let raf = 0;
-    const speed = 0.6;
-
-    const step = () => {
-      track.scrollLeft += speed;
-      if (track.scrollLeft >= track.scrollWidth / 2) track.scrollLeft = 0;
-      raf = requestAnimationFrame(step);
-    };
-
-    raf = requestAnimationFrame(step);
-
-    const stop = () => cancelAnimationFrame(raf);
-    const start = () => (raf = requestAnimationFrame(step));
-
-    track.addEventListener("mouseenter", stop);
-    track.addEventListener("mouseleave", start);
-
-    return () => {
-      cancelAnimationFrame(raf);
-      track.removeEventListener("mouseenter", stop);
-      track.removeEventListener("mouseleave", start);
-    };
-  }, [furniture.length]);
-
+  return;
+}, [furniture.length]);
   useEffect(() => {
     const el = glowRef.current;
     if (!el) return;
@@ -256,10 +233,10 @@ export default function HomePage() {
   return (
     <div ref={pageRef}>
       <Navbar />
-      <Banner />
+     {/* <Banner /> */}
 
-      <BestSellers />
-      <InspirationCollection />
+      {/* <BestSellers /> */}
+      {/* <InspirationCollection /> */}
 
       <section className={styles.featureCardsWrap} data-reveal>
         <div className={styles.featureCardsHead}>

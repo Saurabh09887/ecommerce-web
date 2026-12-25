@@ -27,10 +27,9 @@ function ClothesContent() {
 
   // ✅ same as homepage
   const safeImg = (src?: string) => {
-    if (!src) return "/placeholder.png";
-    if (src.startsWith("/")) return src;
-    return "/placeholder.png";
-  };
+  if (!src) return "/placeholder.png";
+  return src;
+};
 
   // ✅ same as homepage
   const normalize = (d: any): ProductType[] => {

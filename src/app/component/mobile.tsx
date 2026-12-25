@@ -42,41 +42,8 @@ export default function MobileBrands() {
 
   // ✅ auto horizontal scroll (desktop + mobile)
   useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    let raf = 0;
-    let paused = false;
-    const speed = 0.6;
-
-    const step = () => {
-      if (!paused) {
-        track.scrollLeft += speed;
-        if (track.scrollLeft >= track.scrollWidth / 2) {
-          track.scrollLeft = 0;
-        }
-      }
-      raf = requestAnimationFrame(step);
-    };
-
-    raf = requestAnimationFrame(step);
-
-    const stop = () => (paused = true);
-    const start = () => (paused = false);
-
-    track.addEventListener("mouseenter", stop);
-    track.addEventListener("mouseleave", start);
-    track.addEventListener("touchstart", stop, { passive: true });
-    track.addEventListener("touchend", start);
-
-    return () => {
-      cancelAnimationFrame(raf);
-      track.removeEventListener("mouseenter", stop);
-      track.removeEventListener("mouseleave", start);
-      track.removeEventListener("touchstart", stop);
-      track.removeEventListener("touchend", start);
-    };
-  }, []);
+  return;
+}, []);
 
   const loopBrands = [...brands, ...brands];
 

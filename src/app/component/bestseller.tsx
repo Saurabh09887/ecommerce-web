@@ -54,52 +54,7 @@ export default function BestSellers() {
   }, []);
 
   // ✅ mobile auto scroll (1 card per swipe)
-  useEffect(() => {
-    const el = trackRef.current;
-    if (!el) return;
 
-    const mq = window.matchMedia("(max-width: 768px)");
-    if (!mq.matches) return;
-
-    const getStep = () => {
-      const first = el.querySelector<HTMLElement>(`.${styles.card}`);
-      if (!first) return el.clientWidth;
-      const gap = 12;
-      return first.getBoundingClientRect().width + gap;
-    };
-
-    let id = window.setInterval(() => {
-      const step = getStep();
-      const max = el.scrollWidth - el.clientWidth - 2;
-
-      if (el.scrollLeft >= max) el.scrollTo({ left: 0, behavior: "smooth" });
-      else el.scrollBy({ left: step, behavior: "smooth" });
-    }, 2000);
-
-    const stop = () => window.clearInterval(id);
-    const resume = () => {
-      window.clearInterval(id);
-      id = window.setInterval(() => {
-        const step = getStep();
-        const max = el.scrollWidth - el.clientWidth - 2;
-        if (el.scrollLeft >= max) el.scrollTo({ left: 0, behavior: "smooth" });
-        else el.scrollBy({ left: step, behavior: "smooth" });
-      }, 2000);
-    };
-
-    el.addEventListener("mouseenter", stop);
-    el.addEventListener("mouseleave", resume);
-    el.addEventListener("touchstart", stop, { passive: true });
-    el.addEventListener("touchend", resume, { passive: true });
-
-    return () => {
-      window.clearInterval(id);
-      el.removeEventListener("mouseenter", stop);
-      el.removeEventListener("mouseleave", resume);
-      el.removeEventListener("touchstart", stop);
-      el.removeEventListener("touchend", resume);
-    };
-  }, []);
 
   return (
     <section className={styles.wrap} ref={wrapRef}>

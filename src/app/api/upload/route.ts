@@ -1,49 +1,80 @@
-export const dynamic = "force-dynamic";
-import { NextResponse } from "next/server";
-import path from "path";
-import fs from "fs/promises";
 
-export const runtime = "nodejs"; // ✅ important for fs
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
+import { NextResponse } from "next/server";
+import { v2 as cloudinary } from "cloudinary";
+
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 
 export async function POST(req: Request) {
   try {
+    if (
+      !process.env.CLOUDINARY_CLOUD_NAME ||
+      !process.env.CLOUDINARY_API_KEY ||
+      !process.env.CLOUDINARY_API_SECRET
+    ) {
+      return NextResponse.json(
+        { error: "Cloudinary environment variables are missing" },
+        { status: 500 }
+      );
+    }
+
     const formData = await req.formData();
     const file = formData.get("file") as File | null;
 
     if (!file) {
-      return NextResponse.json({ error: "No file received" }, { status: 400 });
+      return NextResponse.json(
+        { error: "No file received" },
+        { status: 400 }
+      );
     }
 
-    // ✅ allow only images
     if (!file.type.startsWith("image/")) {
-      return NextResponse.json({ error: "Only image files allowed" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Only image files allowed" },
+        { status: 400 }
+      );
     }
 
-    // ✅ create buffer
+    if (file.size > 10 * 1024 * 1024) {
+      return NextResponse.json(
+        { error: "Image size must be under 10 MB" },
+        { status: 400 }
+      );
+    }
+
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    // ✅ filename (safe)
-    const ext = path.extname(file.name) || ".png";
-    const baseName = path
-      .basename(file.name, ext)
-      .replace(/[^a-zA-Z0-9-_]/g, "")
-      .slice(0, 40);
+    const result = await new Promise<any>((resolve, reject) => {
+      const stream = cloudinary.uploader.upload_stream(
+        {
+          folder: "ecommerce-web",
+          resource_type: "image",
+        },
+        (error, result) => {
+          if (error) reject(error);
+          else resolve(result);
+        }
+      );
 
-    const fileName = `${Date.now()}-${baseName}${ext}`;
+      stream.end(buffer);
+    });
 
-    // ✅ write to /public/uploads
-    const uploadDir = path.join(process.cwd(), "public", "uploads");
-    await fs.mkdir(uploadDir, { recursive: true });
-
-    const filePath = path.join(uploadDir, fileName);
-    await fs.writeFile(filePath, buffer);
-
-    // ✅ return URL to save in DB
-    const url = `/uploads/${fileName}`;
-    return NextResponse.json({ url }, { status: 201 });
+    return NextResponse.json(
+      { url: result.secure_url },
+      { status: 201 }
+    );
   } catch (err) {
-    console.error(err);
-    return NextResponse.json({ error: "Upload failed" }, { status: 500 });
+    console.error("Cloudinary upload error:", err);
+    return NextResponse.json(
+      { error: "Upload failed" },
+      { status: 500 }
+    );
   }
 }

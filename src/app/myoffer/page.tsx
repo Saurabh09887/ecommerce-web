@@ -29,8 +29,19 @@ type CartItem = {
 
 const CART_KEY = "cart"; // ✅ checkout me jo key use hoti ho, wahi rakho
 
-const safeImg = (src?: string) => (src && src.startsWith("/") ? src : "/placeholder.png");
+const safeImg = (src?: string) => {
+  if (!src) return "/placeholder.png";
 
+  if (
+    src.startsWith("/") ||
+    src.startsWith("http://") ||
+    src.startsWith("https://")
+  ) {
+    return src;
+  }
+
+  return "/placeholder.png";
+};
 const calcDiscount = (price: unknown, oldPrice: unknown) => {
   const p = Number(price || 0);
   const o = Number(oldPrice || 0);

@@ -48,11 +48,13 @@ export async function POST(req: Request) {
     // ✅ LOGIN
     if (type === "login") {
       const user = await (User as any).findOne({ email: email.toLowerCase() });
+      console.log("USER FOUND:", !!user);
       if (!user) {
         return NextResponse.json({ message: "Invalid credentials" }, { status: 401 });
       }
 
       const ok = await bcrypt.compare(password, user.password);
+      console.log("PASSWORD MATCH:", ok);
       if (!ok) {
         return NextResponse.json({ message: "Invalid credentials" }, { status: 401 });
       }

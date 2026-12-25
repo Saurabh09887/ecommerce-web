@@ -21,15 +21,11 @@ const banners = [
     desc: "Upgrade your style with our exclusive collection.",
   },
   {
-    image: "/banner0.jpg",
+    image: "/bannerf.jpg",
     title: "Smart & Sales",
     desc: "Modern designs made for everyday comfort.",
   },
-  {
-    image: "/bannerh.jpg",
-    title: "Unbeatable Sale",
-    desc: "Top quality products at unbeatable prices.",
-  },
+
 ];
 
 export default function BannerSlider() {
