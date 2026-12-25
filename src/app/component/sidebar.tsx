@@ -16,7 +16,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
         </div>
 
         <ul className={styles.menu}>
-          <li><Link href="/homepage"><Image src="/Vector.png" alt="Home" width={20} height={20} /> Home</Link></li>
+          <li><Link href="/homepage"><span aria-hidden="true" style={{ width: 20, textAlign: "center" }}>🏠</span> Home</Link></li>
           <li><Link href="/myoffer"><Image src="/discount-voucher.svg" alt="My Offers" width={20} height={20} /> My Offers</Link></li>
           <li><Link href="/track"><Image src="/file.svg" alt="My Orders" width={20} height={20} />My Orders</Link></li>
           <li><Link href="/message"><Image src="/massage-1.svg" alt="Messages" width={20} height={20} />Messages</Link></li>
