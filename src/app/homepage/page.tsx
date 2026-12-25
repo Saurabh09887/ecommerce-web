@@ -233,11 +233,9 @@ export default function HomePage() {
   return (
     <div ref={pageRef}>
       <Navbar />
-     {/* <Banner /> */}
-
-      {/* <BestSellers /> */}
-      {/* <InspirationCollection /> */}
-
+     <Banner />
+<BestSellers />
+<InspirationCollection />
       <section className={styles.featureCardsWrap} data-reveal>
         <div className={styles.featureCardsHead}>
           <h2 className={styles.featureCardsTitle}>Featured Products</h2>
